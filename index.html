@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>RCB</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Welcome to RCB Fanpage</h1>
+
+        <form method="POST">
+            <input type="text" name="message" placeholder="Ask about RCB related question..." value="{{ user_input }}"
+                required>
+            <button type="submit">Send</button>
+        </form>
+
+        {% if response %}
+        <div class="response-box">
+            <h3>Response:</h3>
+            <p>{{ response }}</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+
+</html>
